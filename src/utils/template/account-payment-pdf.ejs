@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        Accountant Payment details
+    </title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+        .title {
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #194A6D;
+            font-weight: bold;
+        }
+        .company-info {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        .info-text {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #d4d4d4;
+        }
+        .table th, .table td {
+            border: 1px solid #d4d4d4;
+            padding: 5px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .table th {
+            background-color: #194A6D;
+            color: white;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">Order Invoice</h1>
+    
+    <div class="company-info">
+        <div>
+            <p class="info-text"><span style="font-weight: 600;">Company Name:</span> <%= company.company_name %></p>
+            <p class="info-text"><span style="font-weight: 600;">Company Contact:</span> <%= company.company_contact %></p>
+            <p class="info-text"><span style="font-weight: 600;">GST No.:</span> <%= company.gst_no %></p>
+        </div>
+    </div>
+    
+    <table class="table">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Supplier Name</th>
+                <th>Account</th>
+                <th>Company</th>
+                <th>Amount</th>
+                <th>Voucher No</th>
+                <th>Voucher Date</th>
+                <th>Cheque No</th>
+                <th>Cheque Date</th>
+                <th>Bill No</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% accountPaymentData.forEach((item, index) => { %>
+                <tr>
+                    <td><%= index + 1 %></td>
+                    <td><%= item.supplier_name %></td>
+                    <td><%= item.supplier_company %></td>
+                    <td><%= company.company_name %></td>
+                    <td><%= item.amount %></td>
+                    <td><%= item.voucher_no %></td>
+                    <td><%= item.voucher_date %></td>
+                    <td><%= item.cheque_no %></td>
+                    <td><%= item.cheque_date %></td>
+                    <td><%= item.bill_no %></td>
+                </tr>
+            <% }); %>
+            
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3"><strong>Total Amount</strong></td>
+                <td><strong>$130</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+</html>

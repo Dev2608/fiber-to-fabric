@@ -1,0 +1,23 @@
+# Dependencies
+node_modules
+
+#logs
+logs
+
+# Environment varibales
+!.env*.example
+
+# Code coverage
+coverage
+
+.DS_Store*
+
+.idea/*
+/public/*
+/assets/*
+
+public/basic-reports
+
+appmap.yml
+/tmp
+config.bat

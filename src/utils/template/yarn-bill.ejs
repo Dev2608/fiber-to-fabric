@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <title>Invoice Email</title>
+  <style>
+    /* Remove default wkhtmltopdf margins */
+    @page {
+      margin: 0;
+    }
+
+    /* Reset body margins/padding */
+    body {
+      font-family: 'Poppins', serif;
+      margin: 0;
+      padding: 0;
+      font-weight: 400;
+      font-size: 14px;
+      background-color: #f4f4f4;
+    }
+
+    /* Container now uses the full width of the PDF page */
+    .container {
+      width: 100%;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #8f8f8f;
+      /* padding: 20px; */
+      /* border-radius: 5px; */
+      /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); */
+      /* border: 1px solid black; */
+      /* box-sizing: border-box; */
+    }
+
+    /* Optional: Adjust table styling if needed */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    td,
+    th {
+      padding: 8px;
+      text-align: left;
+      border: 1px solid #ddd;
+    }
+    header-font{
+      font-size: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div style="
+      display: table;
+      width: 100%;
+      font-size: 20px;
+      border-bottom: 1px solid #efefef;
+      font-weight: 500;
+      margin-bottom: 20px;
+      padding-right: 10px;
+      padding-left: 10px ; 
+      overflow-x: hidden;
+      background-color: #efefef;
+    ">
+      <div style="
+        margin-top: auto ; 
+        margin-bottom: auto; 
+        padding-top: 10px ; 
+      ">
+        <img src="https://res.cloudinary.com/dryhptx96/image/upload/v1740076656/logo1_xp6qth.png" alt="ftof" style="width: 25px; height: 25px; margin-top: auto; margin-bottom: auto;" />
+      </div>
+      <div style="
+        display: table-cell;
+        vertical-align: middle;
+        text-align: left;
+        font-weight: 600;
+        padding-left: 5px ; 
+        font-size: 18px ; 
+      ">
+        Fiber To Febric
+      </div>
+      <div>
+        <div style="
+          text-align: right; 
+          font-size: 17px;
+          margin-bottom: 10px; 
+          font-weight: 600; 
+        ">
+          YARN RECEIVE BILL
+        </div>
+      </div>
+    </div>
+    <!-- Shree Ganeshay Namah Header -->
+    <div style="font-size: 18px; font-weight: bold; padding-bottom: 10px; margin-bottom: 6px; text-align: center;">
+      :: SHREE GANESHAY NAMAH ::
+    </div>
+
+    <table style="
+          width: 100%;
+          border-collapse: collapse;
+          margin-top: 15px;
+          padding-bottom: 10px;
+        " width="100%">
+      <tr>
+        <td colspan="4" style="border: 1px solid #ddd; padding: 8px; text-align: left; border-left: 0px ; border-right: 0px;" align="left">
+          <div style="font-weight: 600" class="header-font">To,</div>
+            <div class="header-font" style="font-weight: 600;"><%= supplier.supplier.supplier_name %></div>
+            <div class="header-font" style="font-weight: 600;">(<%= supplier.supplier.supplier_company %>)</div>
+            <div style="font-weight: 600; margin-top: 10px" class="header-font">GST IN</div>
+            <div class="header-font"><%= supplier.gst_no %></div>
+          </div>
+          <div style="font-weight: 600; margin-top: 10px" class="header-font">Invoice No.</div>
+          <div class="header-font"><%= invoice_no %></div>
+        </td>
+        <td colspan="3" style="padding: 8px; text-align: left" align="left">
+          <div style="font-weight: 600" class="header-font">From,</div>
+          <div class="header-font" style="font-weight: 600;"><%= company.company_name %></div>
+          <div style="font-weight: 600; margin-top: 10px" class="header-font">GST IN</div>
+          <div class="header-font"><%= company.gst_no %></div>
+          </div>
+          <div style="font-weight: 600; margin-top: 10px" class="header-font">Bill Date</div>
+          <div class="header-font"><%= billDate %></div>
+        </td>
+      </tr>
+  
+      <tr>
+        <th style="
+                  border: 1px solid #ddd;
+                  padding: 8px;
+                  text-align: left;
+                  background-color: #f2f2f2;
+                " align="left" bgcolor="#f2f2f2">
+          Company Name
+        </th>
+        <th style="
+                  border: 1px solid #ddd;
+                  padding: 8px;
+                  text-align: left;
+                  background-color: #f2f2f2;
+                " align="left" bgcolor="#f2f2f2">
+          Challan No.
+        </th>
+        <th style="
+                  border: 1px solid #ddd;
+                  padding: 8px;
+                  text-align: left;
+                  background-color: #f2f2f2;
+                " align="left" bgcolor="#f2f2f2">
+          Dennier
+        </th>
+        <th style="
+                  border: 1px solid #ddd;
+                  padding: 8px;
+                  text-align: left;
+                  background-color: #f2f2f2;
+                " align="left" bgcolor="#f2f2f2">
+          Quantity
+        </th>
+        <th style="
+                  border: 1px solid #ddd;
+                  padding: 8px;
+                  text-align: left;
+                  background-color: #f2f2f2;
+                " align="left" bgcolor="#f2f2f2">
+          cartoon
+        </th>
+        <th style="
+                  border: 1px solid #ddd;
+                  padding: 8px;
+                  text-align: left;
+                  background-color: #f2f2f2;
+                " align="left" bgcolor="#f2f2f2">
+          Rate
+        </th>
+        <th style="
+                  border: 1px solid #ddd;
+                  padding: 8px;
+                  text-align: left;
+                  background-color: #f2f2f2;
+                " align="left" bgcolor="#f2f2f2">
+          Amount
+        </th>
+      </tr>
+  <tr>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= yarn_stock_company?.yarn_company_name  %>
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= challanNo %>
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= yarn_stock_company?.yarn_denier %>
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= yarnReceiveBillTotalQuantity %>
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= yarnReceiveBillTotalCartoon %>
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= yarn_bill_details[0]?.quantity_rate %>
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= yarnReceiveBillTotalAmount %>
+    </td>
+  </tr>
+  
+  <!-- Fright amount information  -->
+  <tr>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left; font-weight: 600;" align="left">
+      FREIGHT
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= freight_value %>
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= freight_amount %>
+    </td>
+  </tr>
+
+  <tr>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left; font-weight: 600;" align="left">
+      <%= discount_title %>
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= discount_brokerage_value %>
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= discount_brokerage_amount %>
+    </td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left; font-weight: 600;" align="left">
+      SGST(%)
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= SGST_value %>
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= SGST_amount %>
+    </td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left ; font-weight: 600;" align="left">
+      CGST(%)
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= CGST_value %>
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= CGST_amount %>
+    </td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left ; font-weight: 600;" align="left">
+      IGST(%)
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= IGST_value %>
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= IGST_amount %>
+    </td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left ; font-weight: 600;" align="left">
+      TCS(%)
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= TCS_value %>
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= TCS_amount %>
+    </td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left"></td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left; font-weight: 600;" align="left">
+      Round Off
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      0
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= round_off_amount %>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="3" style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      NO DYEING GUARANTEE
+    </td>
+    <td colspan="2" style="border: 1px solid #ddd; padding: 8px; text-align: left ; font-weight: 600;" align="left">
+      <span style="font-weight: 600; color: red;">Due Date</span> <%= dueDate %>
+    </td> 
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left ; font-weight: 600;" align="left">
+      NET AMOUNT
+    </td>
+    <td style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <%= net_amount %>
+    </td>
+  </tr>
+
+  <tr>
+    <td colspan="7" style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <span style="font-weight: 600;">Rs.(IN WORDS): </span><%= net_amount_in_words %>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="7" style="border: 1px solid #ddd; padding: 8px; text-align: left" align="left">
+      <span style="font-weight: 600;">TDS: </span><%= TDS_amount  %>
+      <span style="font-weight: 600; color: blue;"> After TDS Amount :</span> <%= after_TDS_amount %>
+    </td>
+  </tr>
+  </table>
+
+  <div class="footer" style="
+          text-align: center;
+          margin-top: 20px;
+          font-size: 14px;
+          color: #777;
+        ">
+    Thank you for your business!
+  </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Replace flex-based layout with table-based styles */
+      .flex-space {
+        display: table;
+        width: 100%;
+        margin-top: 6px;
+        font-size: 15px;
+      }
+      .flex-space > div {
+        display: table-cell;
+        vertical-align: middle;
+        width: 50%;
+      }
+      /* Remove default wkhtmltopdf margins */
+      @page {
+        margin: 0;
+      }
+      /* Reset body margins/padding */
+      body {
+        font-family: 'Poppins', serif;
+        margin: 0;
+        padding: 0;
+        font-weight: 400;
+        font-size: 14px;
+        background-color: #adadad;
+      }
+      /* Container now uses the full width of the PDF page */
+      .container {
+        margin: 0 auto;
+        background: #fff;
+        border: 1px solid #636363;
+      }
+      /* Optional: Adjust table styling if needed */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      td,
+      th {
+        padding: 8px;
+        text-align: left;
+        /* border: 1px solid #ddd; */
+      }
+      .header {
+        text-align: center;
+        font-size: 18px;
+        border-bottom: 1px dotted #a5a5a5;
+        font-weight: bold;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+      .footer {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #777;
+      }
+      .padding-div{
+        padding-left: 5px;
+        padding-right: 5px;
+      }
+    </style>
+    <title>Invoice Email</title>
+  </head>
+  <body>
+    <div
+      class="container">
+
+      <!-- Bill title information  -->
+      <div style="display: table; width: 100%; font-size: 20px;
+         border-bottom: 1px solid #636363; font-weight: 500; 
+         margin-bottom: 20px; padding: 0 10px; overflow-x: hidden; background-color: #efefef;">
+        <!-- Logo -->
+        <div style="display: table-cell; vertical-align: middle; padding-top: 10px;">
+          <img src="https://res.cloudinary.com/dryhptx96/image/upload/v1740076656/logo1_xp6qth.png" alt="ftof" style="width: 25px; height: 25px;" />
+        </div>
+        <!-- Company Name -->
+        <div style="display: table-cell; vertical-align: middle; text-align: left; font-weight: 600; padding-left: 5px; font-size: 18px;">
+          Fiber To Febric
+        </div>
+        <!-- Document Title -->
+        <div style="display: table-cell; vertical-align: middle; text-align: right; font-weight: 600; font-size: 17px;">
+          Job Work Bill
+        </div>
+      </div>
+
+      <!-- Shree Ganeshay Namah Header -->
+      <div  style="font-size: 18px; font-weight: bold; padding-bottom: 10px; margin-bottom: 6px; text-align: center;">
+        :: SHREE GANESHAY NAMAH ::
+      </div>
+
+      <!-- Company Header Info -->
+      <div style="font-size: 18px; 
+        border-bottom: 1px dotted black; padding-bottom: 10px; margin-bottom: 20px; text-align: center; font-weight: 600;">
+        <%= companyName %>
+      </div>
+
+      <div class="header" style="font-size: 14px; border-bottom: 1px dotted black; padding-bottom: 10px; margin-bottom: 20px;">
+        MFG OF FANCY & GREY CLOTH
+      </div>
+
+      <!-- Compant contact details related information  -->
+      <table style="width: 100%; border-collapse: collapse; border-bottom: 1px dotted black; padding-bottom: 10px; margin-top: 10px;">
+        <tr>
+          <td style="width: 33%; vertical-align: top;">
+            <div style="font-weight: 500;">GST No:</div>
+            <div><%= companyGST %></div>
+          </td>
+          <td style="width: 33%; vertical-align: top;">
+            <div style="font-weight: 500;">PAN No.:</div>
+            <div><%= companyPAN %></div>
+          </td>
+          <td style="width: 33%; vertical-align: top; text-align: left;">
+            <div style="font-weight: 500;">Bill Date:</div>
+            <div><%= billDate %></div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Supplier and Challan Info  -->
+      <div class="flex-space padding-div">
+        <div>
+          <span style="font-weight: 600;">M/S</span> : <%= supplier.supplier_name %>
+        </div>
+        <div>
+          <span style="font-weight: 600;">INVOICE NO</span> : <%= challan_no %>
+        </div>
+      </div>
+
+      <!-- Supplier address and Challan No  -->
+      <div class="flex-space padding-div">
+        <div>
+          <%= supplier.user.address %>
+        </div>
+        <div>
+          <span style="font-weight: 600;">CHALLAN NO</span> : <%= challanNo %>
+        </div>
+      </div>
+
+      <!-- GST Number and Vehicle number information  -->
+      <div class="flex-space padding-div">
+        <div><span style="font-weight: 600">GST</span> : <%= supplierGST %></div>
+        <div><span style="font-weight: 600">VEHICLE NO</span> : <%= vehicleNo %></div>
+      </div>
+
+      <div class="flex-space padding-div">
+        <div><span style="font-weight: 600">E-way Bill No</span> <%= E_way_bill_no %> </div>
+      </div>
+
+      <div style="border-bottom: 1px dotted black; margin-top: 10px"></div>
+
+      <!-- Main bill related details table  -->
+      <table style="width: 100%; border-collapse: collapse; padding-bottom: 10px;">
+        <tr>
+          <th style="background-color: #f2f2f2;" align="left" bgcolor="#f2f2f2">
+            DENNIER
+          </th>
+          <th style="background-color: #f2f2f2;" align="left" bgcolor="#f2f2f2">
+            HSN NO
+          </th>
+          <th style="background-color: #f2f2f2;" align="left" bgcolor="#f2f2f2">
+            Quantity
+          </th>
+          <th style="background-color: #f2f2f2;" align="left" bgcolor="#f2f2f2">
+            Total KG
+          </th>
+          <th style="background-color: #f2f2f2;" align="left" bgcolor="#f2f2f2">
+            Total KG
+          </th>
+          <th style="background-color: #f2f2f2;" align="left" bgcolor="#f2f2f2">
+            Amount
+          </th>
+        </tr>
+
+        <tr>
+          <td align="left" style="border-left: 1px solid #efefef;">
+            <%= yarnDenier %>D/<%= filament %>F (<%= yarnColor %>)
+          </td>
+          <td align="left" style="border-left: 1px solid #efefef;">
+            <%= hsnNo %>
+          </td>
+          <td align="left" style="border-left: 1px solid #efefef;">
+            <%= quantity %>
+          </td>
+          <td align="left" style="border-left: 1px solid #efefef;">
+            <%= kg %>
+          </td>
+          <td align="left" style="border-left: 1px solid #efefef;">
+            <%= kg %>
+          </td>
+          <td align="left" style="border-left: 1px solid #efefef;">
+            <%= amount %>
+          </td>
+        </tr>
+
+        <tr style="border-top: 1px solid #efefef;">
+          <td
+            align="left" style="border-left: 1px solid #efefef;"
+          ></td>
+          <td
+            align="left" style="border-left: 1px solid #efefef;"
+          ></td>
+          <td
+            align="left" style="border-left: 1px solid #efefef;"
+          ></td>
+          <td
+          align="left" style="border-left: 1px solid #efefef; font-weight: 600;"
+          >
+            Discount(%)
+          </td>
+          <td
+            align="left" style="border-left: 1px solid #efefef;"
+          >
+            <%= discount_value %>
+          </td>
+          <td
+            align="left" style="border-left: 1px solid #efefef;"
+          >
+            <%= discount_amount %>
+          </td>
+        </tr>
+
+        <tr style="border-top: 1px solid #efefef;">
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          ></td>
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          ></td>
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          ></td>
+          <td
+          align="left" style="border-left: 1px solid #efefef; font-weight: 600;"
+          >
+            SGST(%)
+          </td>
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          >
+            <%= SGST_value %>
+          </td>
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          >
+            <%= SGST_amount %>
+          </td>
+        </tr>
+        <tr style="border-top: 1px solid #efefef;">
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          ></td>
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          ></td>
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          ></td>
+          <td
+          align="left" style="border-left: 1px solid #efefef; font-weight: 600;"
+          >
+            CGST(%)
+          </td>
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          >
+            <%= CGST_value %>
+          </td>
+          <td
+            style="border: 1px solid #ddd; padding: 8px; text-align: left"
+            align="left"
+          >
+            <%= CGST_amount %>
+          </td>
+        </tr>
+        <tr style="border-top: 1px solid #efefef;">
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          ></td>
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          ></td>
+          <td
+            salign="left" style="border-left: 1px solid #efefef;"
+          ></td>
+          <td
+          align="left" style="border-left: 1px solid #efefef; font-weight: 600;"
+          >
+            IGST(%)
+          </td>
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          >
+            <%= IGST_value %>
+          </td>
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          >
+            <%= IGST_amount %>
+          </td>
+        </tr>
+        <tr style="border-top: 1px solid #efefef;">
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          ></td>
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          ></td>
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          ></td>
+          <td
+          align="left" style="border-left: 1px solid #efefef; font-weight: 600;"
+          >
+            Round Off
+          </td>
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          >
+            0
+          </td>
+          <td
+          align="left" style="border-left: 1px solid #efefef;"
+          >
+            <%= round_off_amount %>
+          </td>
+        </tr>
+        <tr style="border-top: 1px solid #efefef;">
+          <td colspan="2" align="left" style="border-right: none; border-left: 1px solid #efefef;">
+            NO DYEING GUARANTEE
+          </td>
+          <td colspan="2" align="left" style="border-right: none; border-left: 1px solid #efefef;">
+            <span style="font-weight: 600; color: red;">Due Date:</span> <%= due_date %>
+          </td>
+          <td align="left" style="font-weight: 600;">NET AMOUNT</td>
+          <td align="left" style="font-weight: 600;">
+            <%= net_amount %>
+          </td>
+        </tr>
+        <tr style="border-top: 1px solid #efefef;">
+          <td colspan="6" align="left">
+            <span style="font-weight: 600;">NET RATE:</span> <%= net_rate %> RS/KG
+          </td>
+        </tr>
+        <tr style="border-top: 1px solid #efefef;">
+          <td colspan="5" align="left" style="border-right: none;">
+            <div style="font-weight: 500; margin-top: 10px;">
+              TERMS OF SALES:
+            </div>
+            <div style="margin-top: 10px;">
+              (1) Interest at 2% per month will be charged remaining unpaid from date of bill.
+            </div>
+            <div style="margin-top: 10px;">
+              (2) Complaint if any regarding this invoice must be settled within 24 hours.
+            </div>
+            <div style="margin-top: 10px;">
+              (3) Subject to SURAT jurisdiction.
+            </div>
+            <div style="margin-top: 10px;">
+              (4) We are not responsible for processed good &amp; width.
+            </div>
+          </td>
+          <td colspan="1" align="left" style="vertical-align: top; border-left: none; font-size: 16px; font-weight: 600;">
+            For <%= company.company_name %>.
+          </td>
+        </tr>
+        <tr>
+          <td colspan="3" align="left" style="border-right: none;">
+            <div style="margin-top: 10px">
+              <span style="font-weight: 500">Details</span>: <%= company.company_name %>
+            </div>
+            <div style="margin-top: 10px">
+              <span style="font-weight: 500">A/C No</span>: <%= company.account_number %>
+            </div>
+            <div style="margin-top: 10px">
+              <span style="font-weight: 500">IFSC Code</span>: <%= company.ifsc_code %>
+            </div>
+            <div style="margin-top: 10px">
+              <span style="font-weight: 500">IRN</span>: --
+            </div>
+            <div style="margin-top: 10px">
+              <span style="font-weight: 500">ACK NO</span>: --
+            </div>
+            <div style="margin-top: 10px">
+              <span style="font-weight: 500">ACK Date</span>: --
+            </div>
+          </td>
+          <td colspan="3" style="border-left: none;font-size: 16px; font-weight: 600; text-align: right;">
+            Authorized Signatory
+          </td>
+        </tr>
+        <tr>
+          <td colspan="6" style="border-top: 1px solid #8b8b8b; font-weight: 600; font-size: 16px; text-align: center;">
+            PAID DETAILS
+          </td>
+        </tr>
+        <tr style="border-top: 1px solid #8b8b8b;">
+          <td colspan="2" align="left" style="border-left: 1px solid #efefef; font-weight: 600;">
+            RECEIVED RS.
+          </td>
+          <td colspan="2" align="left" style="font-weight: 600; border-left: 1px solid #efefef;">
+            CHQ/DD NO.
+          </td>
+          <td align="left" style="font-weight: 600; border-left: 1px solid #efefef;">
+            DATE
+          </td>
+          <td align="left" style="font-weight: 600; border-left: 1px solid #efefef; border-right: 1px solid #efefef;">
+            PARTY'S BANK
+          </td>
+        </tr>
+      </table>
+      <div
+        style="
+          border-bottom: 1px dotted black;
+          margin-top: 10px;
+          margin-bottom: 10px;
+        "
+      ></div>
+
+      <div class="footer" style="text-align: center; margin-top: 20px; font-size: 16px; color: #777; margin-bottom: 10px;">
+        Thank you for your business!
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Replace flex-based layout with table-based styles */
+      .flex-space {
+        display: table;
+        width: 100%;
+        margin-top: 10px;
+      }
+      .flex-space > div {
+        display: table-cell;
+        vertical-align: middle;
+        width: 50%;
+      }
+      /* Remove default wkhtmltopdf margins */
+      @page {
+        margin: 0;
+      }
+      /* Reset body margins/padding */
+      body {
+        font-family: 'Poppins', serif;
+        margin: 0;
+        padding: 0;
+        font-weight: 400;
+        font-size: 14px;
+        background-color: #adadad;
+      }
+      /* Container now uses the full width of the PDF page */
+      .container {
+        width: 100%;
+        margin: 0 auto;
+        background: #fff;
+      }
+      /* Optional: Adjust table styling if needed */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      td,
+      th {
+        padding: 8px;
+        text-align: left;
+        /* border: 1px solid #ddd; */
+      }
+      .header {
+        text-align: center;
+        font-size: 18px;
+        border-bottom: 1px dotted #a5a5a5;
+        font-weight: bold;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+      .footer {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #777;
+      }
+
+      .header-font{
+        font-size: 15px;
+      }
+    </style>
+    <title>Invoice Email</title>
+  </head>
+  <body>
+    <div
+      class="container">
+       <!-- Top Header Section -->
+      <div style="display: table; width: 100%; font-size: 20px; border-bottom: 1px solid #efefef; font-weight: 500; margin-bottom: 20px; padding: 0 10px; overflow-x: hidden; background-color: #efefef;">
+        <!-- Logo -->
+        <div style="display: table-cell; vertical-align: middle; padding-top: 10px;">
+          <img src="https://res.cloudinary.com/dryhptx96/image/upload/v1740076656/logo1_xp6qth.png" alt="ftof" style="width: 25px; height: 25px;" />
+        </div>
+        <!-- Company Name -->
+        <div style="display: table-cell; vertical-align: middle; text-align: left; font-weight: 600; padding-left: 5px; font-size: 18px;">
+          Fiber To Febric
+        </div>
+        <!-- Document Title -->
+        <div style="display: table-cell; vertical-align: middle; text-align: right; font-weight: 600; font-size: 17px;">
+          Beam Sale Challan
+        </div>
+      </div>
+
+      <!-- Company Header Info -->
+      <div class="header" style="margin-bottom: 10px !important;">
+        <%= yarnSaleChallanDetail.company.company_name %>
+      </div>
+      <div class="header" style="font-size: 16px; ">
+        <%= yarnSaleChallanDetail.company.address_line_1 %>, <%= yarnSaleChallanDetail.company.address_line_2 %>
+      </div>
+
+       <!-- Company Contact Info (using table layout) -->
+      <table style="border-collapse: collapse; border-bottom: 1px dotted #a5a5a5; padding-bottom: 10px;">
+        <tr>
+          <td style="width: 25%; vertical-align: top;">
+            <div style="font-weight: 600;" class="header-font">Phone No.</div>
+            <div><%= yarnSaleChallanDetail.company.owner_mobile %></div>
+          </td>
+          <td style="width: 25%; vertical-align: top;">
+            <div style="font-weight: 600;" class="header-font">Account NO:</div>
+            <div><%= yarnSaleChallanDetail.company.account_number %></div>
+          </td>
+          <td style="width: 25%; vertical-align: top;">
+            <div style="font-weight: 600;" class="header-font">GST No:</div>
+            <div><%= yarnSaleChallanDetail.company.gst_no %></div>
+          </td>
+          <td style="width: 25%; vertical-align: top;">
+            <div style="font-weight: 600;" class="header-font">PAN No.:</div>
+            <div><%= yarnSaleChallanDetail.company.pancard_no %></div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Supplier and Challan Info -->
+      <table style="width: 100%; margin-top: 5px; border-collapse: collapse;">
+        <tr>
+          <td style="width: 50%; vertical-align: middle;">
+            <div>
+              <div style="font-weight: 600;" class="header-font">
+                 M/S: <%= yarnSaleChallanDetail.supplier.supplier_name %>
+              </div>
+              <div style="font-weight: 600;" class="header-font">
+                <%= yarnSaleChallanDetail.supplier.supplier_company %>
+              </div>
+            </div>
+          </td>
+          <td style="width: 50%; vertical-align: middle; text-align: right;">
+            <span style="font-weight: 600;" class="header-font">CHALLAN NO</span> : <%= yarnSaleChallanDetail.challan_no %>
+          </td>
+        </tr>
+      </table>
+      
+      <!-- Address and Date Info -->
+      <table style="width: 100%; border-collapse: collapse;">
+        <tr>
+          <td style="width: 50%; vertical-align: middle;" class="header-font">
+            <%= yarnSaleChallanDetail.supplier.user.address %>
+          </td>
+          <td style="width: 50%; vertical-align: middle; text-align: right;">
+            <span style="font-weight: 600;" class="header-font">DATE</span> : <%= yarnSaleChallanDetail.billDate %>
+          </td>
+        </tr>
+      </table>
+
+      <!-- GST and Vehicle Info -->
+      <table style="width: 100%; margin-top: 5px; border-collapse: collapse;">
+        <tr>
+          <td style="width: 50%; vertical-align: middle;">
+            <span style="font-weight: 600;" class="header-font">GST</span> : <%= yarnSaleChallanDetail.supplier.user.gst_no %>
+          </td>
+          <td style="width: 50%; vertical-align: middle; text-align: right;">
+            <span style="font-weight: 600;" class="header-font">VEHICLE NO</span> : <%= yarnSaleChallanDetail.vehicle.vehicle.vehicleNo %>
+          </td>
+        </tr>
+      </table>
+
+      <!-- E-way Bill Info -->
+      <table style="width: 100%; margin-top: 5px; border-collapse: collapse; border-top: 1px dashed #989898;">
+        <tr>
+          <td style="vertical-align: middle;">
+            <span style="font-weight: 600;" class="header-font">E-way Bill No</span>: <%= yarnSaleChallanDetail.beam_sale_bill.E_way_bill_no %>
+          </td>
+        </tr>
+      </table>
+
+      <div style="border-bottom: 1px dotted #000000; margin-top: 10px"></div>
+
+      <table style="width: 100%; margin-top: 10px; border-collapse: collapse;">
+        <tr>
+          <td style="vertical-align: middle;">
+            <span style="font-weight: 600;" class="header-font">DESCRIPTION OF GOODS:</span> <%= yarnSaleChallanDetail.description_of_goods %>
+          </td>
+        </tr>
+      </table>
+
+      <div style="border-bottom: 1px dotted black; margin-top: 10px"></div>
+      
+      <table
+        style="padding-bottom: 10px;"
+      >
+        <tr>
+          
+          <!-- Index column  -->
+          <th
+          style="background-color: #f2f2f2;"
+          >
+            No
+          </th>
+          
+          <!-- Beam no related column  -->
+          <th
+          style="background-color: #f2f2f2;"
+          >
+            Beam No
+          </th>
+          
+          <!-- Tar related column  -->
+          <th
+          style="background-color: #f2f2f2;"
+          >
+            Tars
+          </th>
+          
+          <!-- Pano related column  -->
+          <th
+          style="background-color: #f2f2f2;"
+          >
+            Pano
+          </th>
+          
+          <!-- Taka No related column  -->
+          <th
+          style="background-color: #f2f2f2;"
+          >
+            Taka No
+          </th>
+          
+          <!-- Meter related column  -->
+          <th
+          style="background-color: #f2f2f2;"
+          >
+            Meter
+          </th>
+          
+          <!-- Weight related column  -->
+          <th
+          style="background-color: #f2f2f2;"
+          >
+            Weight
+          </th>
+
+        </tr>
+        <% yarnSaleChallanDetail.beam_details.forEach((item, index) => { %>
+          <tr>
+            
+            <!-- Index column  -->
+            <td
+            >
+              <%= item.index %>
+            </td>
+
+            <td
+            >
+              <%= item.beam_no %>
+            </td>
+            <td
+            >
+              <%= item.tar %>
+            </td>
+            <td
+            >
+              <%= item.pano %>
+            </td>
+            <td
+            >
+              <%= item.taka %>
+            </td>
+            <td
+            >
+              <%= item.meter %>
+            </td>
+            <td
+            >
+              <%= item.weight %>
+            </td>
+          </tr>
+        <% }); %>
+        
+        <tr style="height: 150px;"></tr>
+        
+        <tr style="border-top: 1px solid #989898;">
+          <td
+          >
+          </td>
+
+          <td
+          >
+          </td>
+          <td
+          >
+          </td>
+          <td
+          >
+          </td>
+          <td
+          >
+          </td>
+          <td
+            style="font-weight: 600;"
+          >
+            <%= yarnSaleChallanDetail.beam_sale_challan_total_meter %>
+          </td>
+          <td
+            style="font-weight: 600;"
+          >
+            <%= yarnSaleChallanDetail.beam_sale_challan_total_weight %>
+          </td>
+        </tr>
+
+        <tr style="border-top: 1px dashed #989898; padding-top: 5px;">
+          <td
+            colspan="1"
+            style="font-weight: 600;"
+          >
+            Total Meter:
+          </td>
+          <td
+            style="font-weight: 600;"
+          >
+          <%= yarnSaleChallanDetail.beam_sale_challan_total_meter %>
+          </td>
+          <td
+            colspan="2"
+            style="font-weight: 600;"
+          >
+            Total Weight:
+          </td>
+          <td
+            style="font-weight: 600;"
+          >
+          <%= yarnSaleChallanDetail.beam_sale_challan_total_weight %>
+          </td>
+          <td></td>
+          <td></td>
+        </tr>
+
+      </table>
+      <div style="border-bottom: 1px dotted black; margin-top: 5px;margin-bottom: 10px;"></div>
+
+
+      <div style="font-weight: 500">
+        <div style="margin-top: 10px;">TERMS OF SALES:</div>
+        <div style="margin-top: 10px;">
+          (1) Interest at 2% per month will be charged remaining unpaid from
+          date of bill.
+        </div>
+        <div style="margin-top: 10px;">
+          (2) Complaint if any regarding this invoice must be settled within 24
+          hours.
+        </div>
+        <div style="margin-top: 10px;">(3) Subject to SURAT jurisdiction.</div>
+        <div style="margin-top: 10px;">(4) We are not responsible for processed good & width.</div>
+      </div>
+
+      <div style="width: 100%;display: flex;flex-direction: row-reverse; justify-items: flex-end; margin-top: 25px; ">
+         For, <%= yarnSaleChallanDetail.company.company_name %>
+      </div>
+
+      <div style="width: 100%;display: flex;flex-direction: row; justify-content: space-between; margin-top: 35px;margin-bottom: 45px;">
+        <div>Checked By</div>
+        <div>Authorized Signatory</div>
+     </div>
+
+
+     <div class="footer" style="text-align: center; margin-top: 20px; font-size: 16px; color: #777; margin-bottom: 10px;">
+      Thank you for your business!
+      </div>
+    </div>
+  </body>
+</html>

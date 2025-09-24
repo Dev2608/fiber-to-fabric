@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Invoice</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+        .title {
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #194A6D;
+            font-weight: bold;
+        }
+        .company-info {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        .info-text {
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #d4d4d4;
+        }
+        .table th, .table td {
+            border: 1px solid #d4d4d4;
+            padding: 5px;
+            text-align: left;
+            font-size: 12px;
+        }
+        .table th {
+            background-color: #194A6D;
+            color: white;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">Order Invoice</h1>
+    
+    <div class="company-info">
+        <div>
+            <p class="info-text"><span style="font-weight: 600;">Company Name:</span> ABC Pvt Ltd</p>
+            <p class="info-text"><span style="font-weight: 600;">Company Contact:</span> +1 234 567 890</p>
+            <p class="info-text"><span style="font-weight: 600;">GST No.:</span> 1234567890XYZ</p>
+        </div>
+    </div>
+    
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Product A</td>
+                <td>2</td>
+                <td>$50</td>
+                <td>$100</td>
+            </tr>
+            <tr>
+                <td>Product B</td>
+                <td>1</td>
+                <td>$30</td>
+                <td>$30</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3"><strong>Total Amount</strong></td>
+                <td><strong>$130</strong></td>
+            </tr>
+        </tfoot>
+    </table>
+</body>
+</html>

@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <title>Invoice Email</title>
+    <style>
+      /* Replace flex-based layout with table-based styles */
+      .flex-space {
+        display: table;
+        width: 100%;
+        margin-top: 6px;
+        font-size: 15px;
+      }
+
+      .flex-space > div {
+        display: table-cell;
+        vertical-align: middle;
+        width: 50%;
+      }
+
+      /* Remove default wkhtmltopdf margins */
+      @page {
+        margin: 0;
+      }
+
+      /* Reset body margins/padding */
+      body {
+        font-family: "Poppins", serif;
+        margin: 0;
+        padding: 0;
+        font-weight: 400;
+        font-size: 14px;
+        background-color: #adadad;
+      }
+
+      /* Container now uses the full width of the PDF page */
+      .container {
+        margin: 0 auto;
+        background: #fff;
+        border: 1px solid #7e7e7e;
+      }
+
+      /* Optional: Adjust table styling if needed */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      td,
+      th {
+        padding: 8px;
+        text-align: left;
+        /* border: 1px solid #ddd; */
+      }
+
+      .header {
+        text-align: center;
+        font-size: 18px;
+        border-bottom: 1px dotted #a5a5a5;
+        font-weight: bold;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #777;
+      }
+
+      .padding-div {
+        padding-left: 5px;
+        padding-right: 5px;
+      }
+
+      header-font {
+        font-size: 16px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Top Header Section -->
+      <div
+        style="
+          display: table;
+          width: 100%;
+          font-size: 20px;
+          border-bottom: 1px solid #636363;
+          font-weight: 500;
+          padding: 0 10px;
+          overflow-x: hidden;
+          background-color: #efefef;
+        "
+      >
+        <!-- Logo -->
+        <div
+          style="display: table-cell; vertical-align: middle; padding-top: 10px"
+        >
+          <img
+            src="https://res.cloudinary.com/dryhptx96/image/upload/v1740076656/logo1_xp6qth.png"
+            alt="ftof"
+            style="width: 25px; height: 25px"
+          />
+        </div>
+        <!-- Company Name -->
+        <div
+          style="
+            display: table-cell;
+            vertical-align: middle;
+            text-align: left;
+            font-weight: 600;
+            padding-left: 5px;
+            font-size: 18px;
+          "
+        >
+          Fiber To Febric
+        </div>
+        <!-- Document Title -->
+        <div
+          style="
+            display: table-cell;
+            vertical-align: middle;
+            text-align: right;
+            font-weight: 600;
+            font-size: 17px;
+          "
+        >
+          Job Beam Sent
+        </div>
+      </div>
+
+      <table
+        style="width: 100%; border-collapse: collapse; padding-bottom: 10px"
+        width="100%"
+      >
+        <tr>
+          <td
+            colspan="3"
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              border-right: none;
+              vertical-align: top;
+            "
+            align="left"
+          >
+            <div style="font-weight: 600" class="header-font">To,</div>
+            <!-- Supplier company  -->
+            <div class="header-font" style="font-weight: 600; font-size: 18px">
+              <%= supplier.supplier_company %>
+            </div>
+            <div class="header-font" style="font-weight: 600">
+              <%= supplier.supplier_name %>
+            </div>
+            <div style="font-weight: 600; margin-top: 10px" class="header-font">
+              Address,
+            </div>
+            <div class="header-font"><%= supplier.user.address %></div>
+            <div style="font-weight: 600; margin-top: 10px" class="header-font">
+              GST IN
+            </div>
+            <div class="hedaer-font"><%= supplier.user.gst_no %></div>
+            <div style="font-weight: 600; margin-top: 10px">E-way bill No.</div>
+            <div>---</div>
+          </td>
+          <td
+            colspan="3"
+            style="
+              vertical-align: top;
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              border-left: none;
+            "
+            align="left"
+          >
+            <div style="font-weight: 600" class="header-font">From,</div>
+            <div style="font-weight: 600; font-size: 18px">
+              <%= company.company_name %>
+            </div>
+            <div style="font-weight: 600; margin-top: 10px" class="header-font">
+              Address,
+            </div>
+            <div class="header-font">
+              <%= company.address_line_1 %> <%= company.address_line_2 %>
+            </div>
+            <div style="font-weight: 600; margin-top: 10px">GST IN</div>
+            <div><%= company.gst_no %></div>
+          </td>
+        </tr>
+        <tr
+        style="
+          border: 1px solid #ddd;
+          border-top: 1px dotted #ddd;
+          border-bottom: 1px dotted #ddd;
+        "
+      >
+        <td colspan="2" align="left">
+          <div>
+            <div style="font-weight: 600">E-Way bill No</div>
+            <div>---</div>
+          </div>
+        </td>
+        <td colspan="1" align="left">
+          <div>
+            <div style="font-weight: 600">Challan No</div>
+            <div><%= challan_no %></div>
+          </div>
+        </td>
+        <td colspan="2" align="left">
+          <div>
+            <div style="font-weight: 600">Date</div>
+            <div><%= challanDate %></div>
+          </div>
+        </td>
+        <td colspan="1" align="left">
+          <div>
+            <div style="font-weight: 600">Vehicle No.</div>
+            <div><%= vehicle.vehicle.vehicleNo %></div>
+          </div>
+        </td>
+      </tr>
+
+        <tr>
+          <th
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              background-color: #f2f2f2;
+            "
+            align="left"
+            bgcolor="#f2f2f2"
+          >
+            No.
+          </th>
+          <th
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              background-color: #f2f2f2;
+            "
+            align="left"
+            bgcolor="#f2f2f2"
+          >
+            Company
+          </th>
+          <th
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              background-color: #f2f2f2;
+            "
+            align="left"
+            bgcolor="#f2f2f2"
+          >
+            Dennier
+          </th>
+          <th
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              background-color: #f2f2f2;
+            "
+            align="left"
+            bgcolor="#f2f2f2"
+          >
+            KG
+          </th>
+          <th
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              background-color: #f2f2f2;
+            "
+            align="left"
+            bgcolor="#f2f2f2"
+          >
+            Cartoon
+          </th>
+          <th
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              background-color: #f2f2f2;
+            "
+            align="left"
+            bgcolor="#f2f2f2"
+          >
+            Remark
+          </th>
+        </tr>
+        <% yarn_sent_details.forEach((element) => { %>
+        <tr>
+          <td
+            style="border: 1px solid #ddd; padding: 8px; text-align: left"
+            align="left"
+          >
+            <%= element.no %>
+          </td>
+          <td
+            style="border: 1px solid #ddd; padding: 8px; text-align: left"
+            align="left"
+          >
+            <%= element.company_name %>
+          </td>
+          <td
+            style="border: 1px solid #ddd; padding: 8px; text-align: left"
+            align="left"
+          >
+            <%= element.dennier %>
+          </td>
+          <td
+            style="border: 1px solid #ddd; padding: 8px; text-align: left"
+            align="left"
+          >
+            <%= element.kg %>
+          </td>
+          <td
+            style="border: 1px solid #ddd; padding: 8px; text-align: left"
+            align="left"
+          >
+            <%= element.cartoon %>
+          </td>
+          <td
+            style="border: 1px solid #ddd; padding: 8px; text-align: left"
+            align="left"
+          >
+            <%= element.remark %>
+          </td>
+        </tr>
+
+        <% }) %>
+
+        <tr>
+          <td
+            colspan="3"
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              font-weight: 600;
+            "
+            align="left"
+          >
+            Total
+          </td>
+          <td
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              font-weight: 600;
+            "
+          >
+            <%= yarn_sent_total_kg %>
+          </td>
+          <td
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              font-weight: 600;
+            "
+          >
+            <%= yarn_sent_total_cartoon %>
+          </td>
+          <td
+          colspan="3"
+          style="
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            font-weight: 600;
+          "
+          align="left"
+        >
+        </td>
+        </tr>
+        <tr></tr>
+        <td colspan="3" style="margin-top: 8px; padding-top: 10px">
+          <div>Receiver Sign</div>
+        </td>
+        <td colspan="3" style="margin-top: 8px; padding-top: 10px">
+          <div>Sender Sign</div>
+        </td>
+      </table>
+
+      <hr
+        style="
+          border-top: dashed 1px red;
+          margin-top: 20px;
+          margin-bottom: 20px;
+        "
+      />
+
+      <table
+        style="width: 100%; border-collapse: collapse; padding-bottom: 10px"
+        width="100%"
+      >
+        <tr>
+          <td
+            colspan="3"
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              border-right: none;
+              vertical-align: top;
+            "
+            align="left"
+          >
+            <div style="font-weight: 600" class="header-font">To,</div>
+            <!-- Supplier company  -->
+            <div class="header-font" style="font-weight: 600; font-size: 18px">
+              <%= supplier.supplier_company %>
+            </div>
+            <div class="header-font" style="font-weight: 600">
+              <%= supplier.supplier_name %>
+            </div>
+            <div style="font-weight: 600; margin-top: 10px" class="header-font">
+              Address,
+            </div>
+            <div class="header-font"><%= supplier.user.address %></div>
+            <div style="font-weight: 600; margin-top: 10px" class="header-font">
+              GST IN
+            </div>
+            <div class="hedaer-font"><%= supplier.user.gst_no %></div>
+            <div style="font-weight: 600; margin-top: 10px">E-way bill No.</div>
+            <div>---</div>
+          </td>
+          <td
+            colspan="3"
+            style="
+              vertical-align: top;
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              border-left: none;
+            "
+            align="left"
+          >
+            <div style="font-weight: 600" class="header-font">From,</div>
+            <div style="font-weight: 600; font-size: 18px">
+              <%= company.company_name %>
+            </div>
+            <div style="font-weight: 600; margin-top: 10px" class="header-font">
+              Address,
+            </div>
+            <div class="header-font">
+              <%= company.address_line_1 %> <%= company.address_line_2 %>
+            </div>
+            <div style="font-weight: 600; margin-top: 10px">GST IN</div>
+            <div><%= company.gst_no %></div>
+          </td>
+        </tr>
+        <tr
+        style="
+          border: 1px solid #ddd;
+          border-top: 1px dotted #ddd;
+          border-bottom: 1px dotted #ddd;
+        "
+      >
+        <td colspan="2" align="left">
+          <div>
+            <div style="font-weight: 600">E-Way bill No</div>
+            <div>---</div>
+          </div>
+        </td>
+        <td colspan="1" align="left">
+          <div>
+            <div style="font-weight: 600">Challan No</div>
+            <div><%= challan_no %></div>
+          </div>
+        </td>
+        <td colspan="2" align="left">
+          <div>
+            <div style="font-weight: 600">Date</div>
+            <div><%= challanDate %></div>
+          </div>
+        </td>
+        <td colspan="1" align="left">
+          <div>
+            <div style="font-weight: 600">Vehicle No.</div>
+            <div><%= vehicle.vehicle.vehicleNo %></div>
+          </div>
+        </td>
+      </tr>
+
+        <tr>
+          <th
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              background-color: #f2f2f2;
+            "
+            align="left"
+            bgcolor="#f2f2f2"
+          >
+            No.
+          </th>
+          <th
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              background-color: #f2f2f2;
+            "
+            align="left"
+            bgcolor="#f2f2f2"
+          >
+            Company
+          </th>
+          <th
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              background-color: #f2f2f2;
+            "
+            align="left"
+            bgcolor="#f2f2f2"
+          >
+            Dennier
+          </th>
+          <th
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              background-color: #f2f2f2;
+            "
+            align="left"
+            bgcolor="#f2f2f2"
+          >
+            KG
+          </th>
+          <th
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              background-color: #f2f2f2;
+            "
+            align="left"
+            bgcolor="#f2f2f2"
+          >
+            Cartoon
+          </th>
+          <th
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              background-color: #f2f2f2;
+            "
+            align="left"
+            bgcolor="#f2f2f2"
+          >
+            Remark
+          </th>
+        </tr>
+        <% yarn_sent_details.forEach((element) => { %>
+        <tr>
+          <td
+            style="border: 1px solid #ddd; padding: 8px; text-align: left"
+            align="left"
+          >
+            <%= element.no %>
+          </td>
+          <td
+            style="border: 1px solid #ddd; padding: 8px; text-align: left"
+            align="left"
+          >
+            <%= element.company_name %>
+          </td>
+          <td
+            style="border: 1px solid #ddd; padding: 8px; text-align: left"
+            align="left"
+          >
+            <%= element.dennier %>
+          </td>
+          <td
+            style="border: 1px solid #ddd; padding: 8px; text-align: left"
+            align="left"
+          >
+            <%= element.kg %>
+          </td>
+          <td
+            style="border: 1px solid #ddd; padding: 8px; text-align: left"
+            align="left"
+          >
+            <%= element.cartoon %>
+          </td>
+          <td
+            style="border: 1px solid #ddd; padding: 8px; text-align: left"
+            align="left"
+          >
+            <%= element.remark %>
+          </td>
+        </tr>
+
+        <% }) %>
+
+        <tr>
+          <td
+            colspan="3"
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              font-weight: 600;
+            "
+            align="left"
+          >
+            Total
+          </td>
+          <td
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              font-weight: 600;
+            "
+          >
+            <%= yarn_sent_total_kg %>
+          </td>
+          <td
+            style="
+              border: 1px solid #ddd;
+              padding: 8px;
+              text-align: left;
+              font-weight: 600;
+            "
+          >
+            <%= yarn_sent_total_cartoon %>
+          </td>
+          <td
+          colspan="3"
+          style="
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            font-weight: 600;
+          "
+          align="left"
+        >
+        </td>
+        </tr>
+        <tr></tr>
+        <td colspan="3" style="margin-top: 8px; padding-top: 10px">
+          <div>Receiver Sign</div>
+        </td>
+        <td colspan="3" style="margin-top: 8px; padding-top: 10px">
+          <div>Sender Sign</div>
+        </td>
+      </table>
+
+      <div
+        class="footer"
+        style="
+          text-align: center;
+          margin-top: 20px;
+          font-size: 16px;
+          color: #777;
+          border-top: 1px solid #ddd;
+          padding-top: 8px;
+        "
+      >
+        Thank you for your business!
+      </div>
+    </div>
+  </body>
+</html>
